@@ -125,3 +125,5 @@ The example ships two placeholder images so it runs before you supply your own.
 The number of narration paragraphs must equal the number of segments. If they do not, the
 build stops and tells you both counts rather than letting the audio drift off the picture.
 That mismatch is the single most common mistake when editing one and forgetting the other.
+
+To strip AI co-author and "Generated with/by" lines from your commit messages, enable the repo hook once with `git config core.hooksPath .githooks`.

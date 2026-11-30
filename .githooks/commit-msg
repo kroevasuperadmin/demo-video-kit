@@ -1,0 +1,7 @@
+#!/bin/sh
+# Strips AI co-author trailers and "Generated with/by <AI tool>" lines from commit messages.
+. "$(dirname "$0")/ai-attribution.sh"
+msg_file="$1"
+tmp="$msg_file.tmp.$$"
+grep -viE "$AI_LINE_RE" "$msg_file" | awk 'NF{for(;b>0;b--)print "";print;next}{b++}' > "$tmp"
+mv "$tmp" "$msg_file"
